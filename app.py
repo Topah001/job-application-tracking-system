@@ -18,7 +18,7 @@ def _date(value, field):
 
 
 class JobTracker:
-    def __init__(self, database="job_applications.sqlite3"):
+    def __init__(self, database=Path(__file__).with_name("job_applications.sqlite3")):
         self.database = str(database)
         self.initialize()
 

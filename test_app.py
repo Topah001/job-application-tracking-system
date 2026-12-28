@@ -1,6 +1,7 @@
 ﻿import tempfile
 import unittest
 from pathlib import Path
+import app
 from app import JobTracker
 
 
@@ -50,6 +51,10 @@ class JobTrackerTests(unittest.TestCase):
             self.tracker.delete(404)
         with self.assertRaises(KeyError):
             self.tracker.update(404, "A", "B", "Applied")
+
+    def test_default_database_is_beside_the_program(self):
+        default = JobTracker.__init__.__defaults__[0]
+        self.assertEqual(Path(default).parent, Path(app.__file__).parent)
 
 
 if __name__ == "__main__":
